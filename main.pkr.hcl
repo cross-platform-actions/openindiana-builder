@@ -44,6 +44,11 @@ variable "checksum" {
   description = "The checksum for the virtual hard drive file"
 }
 
+variable "gcc_version" {
+  type = string
+  description = "The GCC version OpenIndiana builds its own packages with; differs between releases"
+}
+
 variable "root_password" {
   default = "vagrant"
   type = string
@@ -215,7 +220,8 @@ build {
   provisioner "shell" {
     script = "resources/provision.sh"
     environment_vars = [
-      "SECONDARY_USER=${var.secondary_user_username}"
+      "SECONDARY_USER=${var.secondary_user_username}",
+      "GCC_VERSION=${var.gcc_version}"
     ]
   }
 

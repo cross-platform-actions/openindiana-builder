@@ -9,6 +9,8 @@ The following packages are installed as well:
 
 * bash
 * curl
+* GCC, the system compiler, in the version OpenIndiana builds its own packages
+    with (14 for 2026.10.30): `gcc` and `g++`
 * GNU coreutils (for `whoami`)
 * rsync
 * sudo
