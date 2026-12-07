@@ -20,22 +20,25 @@ remove_dump_device() {
   zfs destroy rpool/dump
 }
 
-# Fills the unused space of the pool with zeros, which build.sh turns into
-# holes before archiving the image.
-minimize_disk() {
-  mdb -kwe 'zfs_initialize_value/z0'
-  zpool initialize rpool
-  wait_for_initialize
+trim_free_space() {
+  zpool trim rpool
+  wait_for_trim
+  fail_unless_trim_completed
 }
 
-wait_for_initialize() {
-  while zpool status rpool | grep -q '(initializing)'; do
-    sleep 10
+# illumos' `zpool wait` can't wait for a trim.
+wait_for_trim() {
+  while zpool status -t rpool | grep -q 'trimmed, started at'; do
+    sleep 5
   done
-  zpool status rpool
+}
+
+fail_unless_trim_completed() {
+  zpool status -t rpool
+  zpool status -t rpool | grep -q '100% trimmed, completed at'
 }
 
 cleanup
 destroy_install_snapshots
 remove_dump_device
-minimize_disk
+trim_free_space

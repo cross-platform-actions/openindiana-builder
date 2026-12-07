@@ -34,7 +34,7 @@ variable "cpus" {
 }
 
 variable "disk_size" {
-  default = "12G"
+  default = "256G"
   type = string
   description = "The size in bytes of the hard disk of the VM"
 }
@@ -181,7 +181,7 @@ source "qemu" "qemu" {
       // service time out without hardware acceleration.
       ["-device", "virtio-blk-pci,drive=drive0,bootindex=0,addr=0x02"],
       ["-device", "ide-cd,drive=cdrom0,bootindex=1"],
-      ["-drive", "if=none,id=drive0,file={{ .OutputDir }}/{{ .Name }},cache=writeback,discard=ignore,format=raw"],
+      ["-drive", "if=none,id=drive0,file={{ .OutputDir }}/{{ .Name }},cache=writeback,discard=unmap,detect-zeroes=unmap,format=raw"],
       ["-drive", "if=none,id=cdrom0,file=${local.iso_full_target_path},media=cdrom,readonly=on"]
     ]
   )
