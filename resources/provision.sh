@@ -13,6 +13,11 @@ install_extra_packages() {
     file/gnu-coreutils rsync sudo || [ $? -eq 4 ]
 }
 
+link_cc_to_gcc() {
+  ln -s gcc /usr/bin/cc
+  cc --version
+}
+
 setup_sudo() {
   cat <<EOF > "/etc/sudoers.d/$SECONDARY_USER"
 Defaults:$SECONDARY_USER !requiretty
@@ -43,6 +48,7 @@ disable_autofs() {
 
 flush_package_cache_after_install
 install_extra_packages
+link_cc_to_gcc
 setup_sudo
 configure_boot_flags
 remove_secondary_user_password
